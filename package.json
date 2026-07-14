@@ -1,0 +1,71 @@
+{
+  "name": "lensmyth",
+  "version": "0.4.0",
+  "description": "Lensmyth — zero-dependency toolkit for building Meta Ray-Ban Display web apps: D-pad focus navigation, screen router with in-app back, sensors, storage, UI kit, and an app scaffolder. By Nightforge Studios.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Nightforge Studios (https://nightforge.org)",
+  "homepage": "https://nightforge.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nightforge-studios/lensmyth.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nightforge-studios/lensmyth/issues"
+  },
+  "keywords": [
+    "meta",
+    "ray-ban-display",
+    "smart-glasses",
+    "wearables",
+    "webapp",
+    "sdk",
+    "neural-band"
+  ],
+  "bin": {
+    "lensmyth": "bin/lensmyth.mjs"
+  },
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./theme.css": "./src/theme/lensmyth.css",
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./types/*",
+      "default": "./src/*"
+    }
+  },
+  "files": [
+    "src",
+    "bin",
+    "lib",
+    "templates",
+    "types",
+    "README.md",
+    "DOCS.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node --test test/*.test.mjs",
+    "types": "tsc -p tsconfig.types.json",
+    "prepack": "npm test && npm run types",
+    "new:screen": "node bin/lensmyth.mjs screen --dir examples/hud/screens --sdk ../../../src",
+    "pm2:start": "pm2 start ecosystem.config.cjs",
+    "pm2:reload": "pm2 reload ecosystem.config.cjs",
+    "pm2:stop": "pm2 delete ecosystem.config.cjs",
+    "pm2:logs": "pm2 logs lensmyth-demo",
+    "deploy": "npx --yes vercel deploy --prod"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

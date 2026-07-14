@@ -1,0 +1,151 @@
+/* ===========================================================================
+   Lensmyth base theme — Meta Ray-Ban Display (600×600 additive waveguide)
+
+   Display physics:
+   - Black (#000000) renders FULLY TRANSPARENT — the page background is black
+     so the real world shows through (the HUD look).
+   - Visible surfaces use dark gray; text/icons are bright and high-contrast.
+   - No scrolling; everything fits 600×600 inside a small safe margin.
+
+   Apps import this first, then layer their own stylesheet on top. All knobs
+   are CSS custom properties on :root.
+   ========================================================================= */
+
+:root {
+  --lens-fg:      #FFFFFF;
+  --lens-surface: #1C1E21;  /* visible panel on the additive display */
+  --lens-accent:  #00D4FF;  /* focus/selection highlight */
+  --lens-dim:     #9AA0A6;
+  --lens-safe:    24px;     /* comfortably above the 8px hardware safe margin */
+  --lens-radius:  18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 600px;
+  height: 600px;
+  background: #000;          /* transparent on-glass */
+  color: var(--lens-fg);
+  font-family: -apple-system, "SF Pro Text", Roboto, system-ui, sans-serif;
+  overflow: hidden;          /* scrolling is not supported on-device */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Center the 600×600 canvas when previewing in a larger desktop browser. */
+body { display: flex; align-items: center; justify-content: center; }
+.lensmyth-app { position: relative; width: 600px; height: 600px; }
+
+/* ---- Screens (the router shows one at a time) ---- */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  padding: var(--lens-safe);
+}
+.screen.active { display: flex; }
+.screen:focus { outline: none; }
+
+/* ---- Injected back control (chrome) ----
+   The hardware back gesture is reserved by the system, so the router places
+   a focusable ‹ Back pill at the top of every non-root screen. */
+.screen-chrome {
+  position: absolute;
+  top: 16px;
+  left: var(--lens-safe);
+  right: var(--lens-safe);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 1;
+}
+.back-btn {
+  background: var(--lens-surface);
+  color: var(--lens-fg);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 17px;
+  font-weight: 600;
+  opacity: .8;
+  cursor: pointer;
+}
+.screen-title { font-size: 18px; font-weight: 600; color: var(--lens-dim); }
+
+/* ---- Focus / selection highlight (D-pad / Neural Band driven) ---- */
+.focusable { cursor: pointer; }
+.focusable:focus {
+  outline: none;
+  opacity: 1;
+  transform: scale(1.03);
+  border-color: var(--lens-accent);
+  box-shadow: 0 0 20px rgba(0, 212, 255, .4);
+}
+.focusable.pressed { transform: scale(.97); }
+
+/* ---- Header ---- */
+.hud-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+h1 { font-size: 36px; font-weight: 700; letter-spacing: .5px; }
+h2 { font-size: 26px; font-weight: 700; margin-bottom: 18px; }
+.clock { font-size: 24px; color: var(--lens-accent); font-variant-numeric: tabular-nums; }
+
+/* ---- Menu cards ---- */
+.menu { list-style: none; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.card {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 16px;
+  align-items: center;
+  background: var(--lens-surface);
+  border: 2px solid transparent;
+  border-radius: var(--lens-radius);
+  padding: 16px 20px;
+  /* Idle: slightly dimmed until focused (per the display guidelines). */
+  opacity: .8;
+  transform: scale(1);
+  transition: transform .12s ease, opacity .12s ease,
+              border-color .12s ease, box-shadow .12s ease;
+}
+.card-glyph { grid-row: 1 / 3; font-size: 32px; color: var(--lens-accent); text-align: center; }
+.card-label { font-size: 22px; font-weight: 600; }
+.card-sub   { font-size: 15px; color: var(--lens-dim); }
+
+/* ---- Action buttons ---- */
+.action {
+  margin-top: 24px;
+  background: var(--lens-surface);
+  color: var(--lens-fg);
+  border: 2px solid var(--lens-accent);
+  border-radius: 999px;
+  padding: 14px 32px;
+  font-size: 19px;
+  font-weight: 600;
+  opacity: .85;
+}
+
+/* ---- Centered content column ---- */
+.center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+/* ---- Persistent hint footer ---- */
+.hint {
+  position: absolute;
+  left: 0; right: 0; bottom: 16px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--lens-dim);
+}

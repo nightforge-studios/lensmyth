@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+
+  <!-- Marks this page as a Meta Ray-Ban Display web app -->
+  <meta name="mrbd-web-app-capable" content="yes">
+  <meta name="description" content="{{APP_NAME}} — a Meta Ray-Ban Display web app">
+
+  <!-- The display is a fixed 600×600 additive waveguide panel. No zoom, no scroll. -->
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <title>{{APP_NAME}}</title>
+
+  <!-- The SDK is vendored (zero-build, self-contained deploys). The import
+       map makes bare `lensmyth` specifiers resolve in the browser.
+       Refresh the vendored copy after updates: npm run vendor -->
+  <script type="importmap">
+  {
+    "imports": {
+      "lensmyth": "./vendor/lensmyth/index.js",
+      "lensmyth/": "./vendor/lensmyth/"
+    }
+  }
+  </script>
+
+  <!-- SDK base theme first, app styles on top -->
+  <link rel="stylesheet" href="./vendor/lensmyth/theme/lensmyth.css">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <main id="app"></main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+/* {{APP_NAME}} — app styles layered over the SDK theme (vendor/lensmyth/theme/lensmyth.css).
+   Theme knobs are CSS variables: --lens-accent, --lens-surface, --lens-dim, … */
+
+.legend {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 19px;
+  text-align: left;
+}
+.legend b { color: var(--lens-accent); font-weight: 600; margin-right: 6px; }
+
+.dim { color: var(--lens-dim); font-size: 17px; }
+.note { max-width: 460px; line-height: 1.35; }

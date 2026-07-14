@@ -1,0 +1,8 @@
+node_modules/
+types/
+*.tgz
+*.log
+.DS_Store
+.vercel/
+.env
+.env.*

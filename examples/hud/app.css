@@ -1,0 +1,50 @@
+/* HUD demo — app-specific styles layered over the Lensmyth theme. */
+
+/* ---- Clock screen ---- */
+.big-clock {
+  font-size: 128px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.date { font-size: 24px; color: var(--lens-dim); }
+
+/* ---- Compass screen ---- */
+.compass-dial {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.compass-ring {
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--lens-dim);
+  border-radius: 50%;
+}
+.tick { position: absolute; font-size: 20px; font-weight: 700; }
+.tick.n { top: 8px;    left: 50%; transform: translateX(-50%); color: var(--lens-accent); }
+.tick.s { bottom: 8px; left: 50%; transform: translateX(-50%); }
+.tick.e { right: 10px; top: 50%;  transform: translateY(-50%); }
+.tick.w { left: 10px;  top: 50%;  transform: translateY(-50%); }
+.compass-needle { font-size: 72px; color: var(--lens-accent); transition: transform .1s linear; }
+
+/* ---- Readouts (compass + location) ---- */
+.readout { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.readout.big { font-size: 32px; }
+.readout.dim, .dim { color: var(--lens-dim); font-size: 17px; }
+
+/* ---- About screen ---- */
+.legend {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 19px;
+  text-align: left;
+}
+.legend b { color: var(--lens-accent); font-weight: 600; margin-right: 6px; }
+.note { max-width: 460px; line-height: 1.35; }

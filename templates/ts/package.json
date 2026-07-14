@@ -1,0 +1,19 @@
+{
+  "name": "{{APP_NAME}}",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "{{APP_NAME}} — a Meta Ray-Ban Display web app built with Lensmyth (TypeScript)",
+  "scripts": {
+    "dev": "lensmyth dev",
+    "build": "lensmyth build",
+    "vendor": "lensmyth vendor",
+    "new:screen": "lensmyth screen --dir src/screens"
+  },
+  "dependencies": {
+    "lensmyth": "^0.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
